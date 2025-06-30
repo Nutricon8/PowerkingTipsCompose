@@ -10,10 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import com.codesui.footballfixtures.Requests.RetrofitClient
-import com.codesui.powerkingtips.R
 import com.codesui.powerkingtips.ads.AdmobBanner
 import com.codesui.powerkingtips.models.Tip
 import com.codesui.powerkingtips.resources.IndeterminateCircularIndicator
@@ -24,12 +22,12 @@ import java.util.Date
 
 
 @Composable
-fun FreeScreen (navController: NavController, runAds :() -> Unit) {
+fun FreeScreen (navController: NavController, runAds :() -> Unit, apiKey: String) {
     val predictionList = remember { mutableStateOf<List<JsonObject>?>(null) }
     val isLoading = remember { mutableStateOf(true) }
     val error = remember { mutableStateOf<String?>(null) }
 
-    val params = mapOf("action" to "get_events", "from" to getCurrentDate(), "to" to getCurrentDate(),"timezone" to "Africa/Nairobi", "APIkey" to stringResource(id = R.string.api_key))
+    val params = mapOf("action" to "get_events", "from" to getCurrentDate(), "to" to getCurrentDate(),"timezone" to "Africa/Nairobi", "APIkey" to apiKey)
 
     var isButtonClicked by remember { mutableStateOf(true) }
 

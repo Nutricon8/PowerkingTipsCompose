@@ -30,21 +30,23 @@ import androidx.navigation.NavController
 import com.codesui.powerkingtips.R
 import com.codesui.powerkingtips.ads.AdmobBanner
 import com.codesui.powerkingtips.resources.TopBar
-import com.farimarwat.composenativeadmob.nativead.BannerAdAdmobMedium
 import com.farimarwat.composenativeadmob.nativead.BannerAdAdmobSmall
 import com.farimarwat.composenativeadmob.nativead.rememberNativeAdState
 
 @Composable
-fun TermsScreen (navController: NavController, runAds :() -> Unit){
+fun TermsScreen(navController: NavController, runAds: () -> Unit) {
 
     //get a context to use in the library
     val context = LocalContext.current
 
-    Column (
+    Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
-    ){
-        val adState = rememberNativeAdState(context = context, adUnitId = context.getString(R.string.Native_Ad_Id))
+    ) {
+        val adState = rememberNativeAdState(
+            context = context,
+            adUnitId = context.getString(R.string.Native_Ad_Id)
+        )
         TopBar(navController, stringResource(id = R.string.terms_of_service), runAds)
         Spacer(modifier = Modifier.height(10.dp))
         Column(
@@ -68,63 +70,76 @@ fun TermsScreen (navController: NavController, runAds :() -> Unit){
 
             CardItem(
                 modifier = Modifier,
-                title = "Predictions and Betting Tips",
-                description = "1. Nature of Predictions\n" +
-                        "The App provides football predictions and betting tips for informational purposes only. These predictions and tips are based on our analysis and are not guaranteed to be accurate or reliable.\n" +
-                        "\n" +
-                        "2. No Liability\n" +
-                        "We are not responsible for any financial loss or damages that may result from your use of the App’s predictions and betting tips. Use them at your own risk."
+                title = "Insights and Predictions",
+                description = "1. Purpose\nThe App provides football match insights and forecasts for informational and entertainment purposes. These insights are based on analysis of team form, performance, and statistics.\n\n2. No Guarantee\nWe do not guarantee the accuracy, completeness, or outcome of any prediction. Use of the insights is at your own discretion."
             )
+
             BannerAdAdmobSmall(loadedAd = adState)
+
             CardItem(
                 modifier = Modifier,
                 title = "Third-Party Services",
-                description = "1. Advertisements\n" +
-                        "The App may display advertisements from third-party services. We are not responsible for the content of these advertisements or the products or services they promote.\n" +
-                        "\n" +
-                        "2. Links to Third-Party Websites\n" +
-                        "The App may contain links to third-party websites. We do not control these websites and are not responsible for their content or policies. Your use of third-party websites is at your own risk."
+                description = "1. Advertisements\nThe App may display advertisements from third-party networks. We are not responsible for the content or accuracy of these ads.\n\n2. External Links\nThe App may contain links to other websites. These external sites are not operated by us, and we advise reviewing their privacy policies independently."
             )
 
             CardItem(
                 modifier = Modifier,
-                title = "Privacy",
-                description = "1. Data Collection\n" +
-                        "We collect and use your personal information in accordance with our Privacy Policy. By using the App, you consent to such collection and use.\n" +
-                        "\n" +
-                        "2. Third-Party Services\n" +
-                        "Our App may use third-party services that collect information used to identify you. Please refer to the privacy policies of these third-party service providers for more details."
+                title = "Privacy Policy Overview",
+                description = "We value your privacy. This section outlines how we collect, use, and safeguard your information while using Powerking Tips."
             )
 
+            CardItem(
+                modifier = Modifier,
+                title = "Data Collection",
+                description = "We collect only your device ID, which is used exclusively to serve relevant advertisements through third-party networks. No other personal information is collected or stored."
+            )
+
+            BannerAdAdmobSmall(loadedAd = adState)
+
+            CardItem(
+                modifier = Modifier,
+                title = "Use of Collected Data",
+                description = "Your device ID is used solely for delivering relevant ads. We do not sell, share, or store additional personal data."
+            )
+
+            CardItem(
+                modifier = Modifier,
+                title = "Data Security",
+                description = "We implement reasonable measures to secure the limited data we collect. However, no system can be guaranteed 100% secure."
+            )
+
+            CardItem(
+                modifier = Modifier,
+                title = "Your Rights",
+                description = "As we do not collect personal details beyond device ID, your rights to access, correct, or delete personal data are not applicable."
+            )
+
+            BannerAdAdmobSmall(loadedAd = adState)
 
             CardItem(
                 modifier = Modifier,
                 title = "Limitation of Liability",
-                description = "To the fullest extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from:\n" +
-                        "\n" +
-                        "Your use or inability to use the App.\n" +
-                        "Any unauthorized access to or use of our servers and/or any personal information stored therein.\n" +
-                        "Any interruption or cessation of transmission to or from the App."
-            )
-            Spacer(modifier = Modifier.fillMaxWidth())
-            BannerAdAdmobMedium(loadedAd = adState)
-            CardItem(
-                modifier = Modifier,
-                title = "Changes to the Terms",
-                description = "We reserve the right to modify these Terms at any time. We will notify you of any changes by posting the new Terms on this page. Your continued use of the App after such changes constitutes your acceptance of the new Terms."
+                description = "We are not liable for any losses or damages arising from the use or inability to use the App, including service interruptions, errors, or unauthorized access."
             )
 
             CardItem(
                 modifier = Modifier,
-                title = "The service is provided without any warranties or guarantees",
-                description = "The service is provided without warranty of any kind. If you are dissatisfied with any portion of the service, or with these terms, your sole and exclusive remedy is to discontinue using the service."
+                title = "Updates to Terms",
+                description = "We may revise our Terms or Privacy Policy occasionally. Any updates will be posted within the app. Continued use indicates acceptance of the revised terms."
+            )
+
+            CardItem(
+                modifier = Modifier,
+                title = "Contact Information",
+                description = "For questions or concerns about this policy or the app, please reach out via the contact email provided on the store listing."
             )
 
             Spacer(modifier = Modifier.height(5.dp))
+
             Text(
-                text = "By using the App, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.",
+                text = "By using the App, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service and Privacy Policy.",
                 fontSize = 18.sp,
-                fontWeight =  FontWeight.Normal,
+                fontWeight = FontWeight.Normal,
                 modifier = Modifier
                     .padding(5.dp)
                     .fillMaxWidth()
@@ -132,12 +147,13 @@ fun TermsScreen (navController: NavController, runAds :() -> Unit){
                     .padding(5.dp),
             )
         }
+
         AdmobBanner()
     }
 }
 
 @Composable
-fun CardItem(modifier: Modifier, title : String, description: String){
+fun CardItem(modifier: Modifier, title: String, description: String) {
     val isDarkTheme = isSystemInDarkTheme()
 
     val textColor = if (isDarkTheme) Color.White else Color.Black
@@ -170,14 +186,14 @@ fun CardItem(modifier: Modifier, title : String, description: String){
                 Text(
                     text = title,
                     fontSize = 22.sp,
-                    fontWeight =  FontWeight.Bold,
+                    fontWeight = FontWeight.Bold,
                     color = textColor
                 )
                 Spacer(modifier = modifier.height(5.dp))
                 Text(
                     text = description,
                     fontSize = 18.sp,
-                    fontWeight =  FontWeight.Normal,
+                    fontWeight = FontWeight.Normal,
                     color = textColor
                 )
             }

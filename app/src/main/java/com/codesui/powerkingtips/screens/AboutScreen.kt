@@ -81,10 +81,7 @@ fun AboutScreen(navController: NavController, runAds :() -> Unit) {
                 SocialLink(ctx, ctx.getString(R.string.whatsapp_channel), R.drawable.whatsapp)
             }
             Spacer(modifier = Modifier.height(10.dp))
-            ColumnItem(modifier = Modifier, name = "More Apps", icon = Icons.Rounded.MoreVert, runFunction = {
-                UrlManager(ctx.getString(R.string.more_apps_url), ctx)
-            })
-            ColumnItem(modifier = Modifier, name = "Share", icon = Icons.Rounded.Share, runFunction = {
+            ColumnItem(modifier = Modifier, name = "Share App", icon = Icons.Rounded.Share, runFunction = {
                 ShareManager(ctx)
             })
             ColumnItem(modifier = Modifier, name = "Rate Us", icon = Icons.Rounded.Star, runFunction = {
@@ -94,8 +91,11 @@ fun AboutScreen(navController: NavController, runAds :() -> Unit) {
                 navController.navigate(Routes.termsScreen)
                 runAds.invoke()
             })
-            ColumnItem(modifier = Modifier, name = "Get A Free Bet", icon = Icons.Rounded.KeyboardArrowRight, runFunction = {
+            ColumnItem(modifier = Modifier, name = "Our Website", icon = Icons.Rounded.KeyboardArrowRight, runFunction = {
                 UrlManager(ctx.getString(R.string.affiliate_url), ctx)
+            })
+            ColumnItem(modifier = Modifier, name = "More Apps", icon = Icons.Rounded.MoreVert, runFunction = {
+                UrlManager(ctx.getString(R.string.more_apps_url), ctx)
             })
 
         }

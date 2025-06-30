@@ -17,6 +17,7 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.onesignal.OneSignal
 import kotlinx.coroutines.runBlocking
 
 class MainActivity : ComponentActivity() {
@@ -26,6 +27,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         runBlocking {
             installSplashScreen()
+            OneSignal.initWithContext(this@MainActivity)
+            OneSignal.initWithContext(this@MainActivity, this@MainActivity.getString(R.string.one_signal_id))
         }
 
         appOpenAdManager = AppOpenAdManager()

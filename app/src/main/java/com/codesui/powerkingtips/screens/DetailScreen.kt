@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -36,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.codesui.footballfixtures.Requests.RetrofitClient
-import com.codesui.powerkingtips.R
 import com.codesui.powerkingtips.ads.AdmobBanner
 import com.codesui.powerkingtips.resources.IndeterminateCircularIndicator
 import com.codesui.powerkingtips.resources.NetworkError
@@ -47,12 +45,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 
 @Composable
-fun DetailScreen (navController: NavController, runAds :() -> Unit, id: String){
+fun DetailScreen (navController: NavController, runAds :() -> Unit, id: String, apiKey: String){
     val prediction = remember { mutableStateOf<JsonObject?>(null) }
     val isLoading = remember { mutableStateOf(true) }
     val error = remember { mutableStateOf<String?>(null) }
     val league = remember { mutableStateOf("Failed To Load!")}
-    val params = mapOf("action" to "get_predictions", "from" to getCurrentDate(), "to" to getCurrentDate(), "match_id" to id, "APIkey" to stringResource(id = R.string.api_key))
+    val params = mapOf("action" to "get_predictions", "from" to getCurrentDate(), "to" to getCurrentDate(), "match_id" to id, "APIkey" to apiKey)////stringResource(id = R.string.api_key)
     var isButtonClicked by remember { mutableStateOf(true) }
 
     LaunchedEffect(isButtonClicked) {

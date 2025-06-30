@@ -26,7 +26,7 @@ import com.codesui.powerkingtips.resources.TopBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TipsScreen (navController: NavController, runAds :() -> Unit, rewardedAds : () -> Unit) {
+fun TipsScreen (navController: NavController, runAds :() -> Unit, rewardedAds : () -> Unit, apiKey: String) {
     val navItemList = listOf(
         NavItem("Free", Icons.Default.List),
         NavItem("Premium", Icons.Default.Star)
@@ -57,19 +57,19 @@ fun TipsScreen (navController: NavController, runAds :() -> Unit, rewardedAds : 
             }
         }
     ){innerPadding ->
-        ContentScreen(Modifier.padding(innerPadding), selectedIndex, navController, runAds, rewardedAds)
+        ContentScreen(Modifier.padding(innerPadding), selectedIndex, navController, runAds, rewardedAds, apiKey)
     }
 }
 
 
 @Composable
-fun ContentScreen(modifier: Modifier, selectedIndex : Int, navController: NavController, runAds: () -> Unit, rewardedAds: () -> Unit) {
+fun ContentScreen(modifier: Modifier, selectedIndex : Int, navController: NavController, runAds: () -> Unit, rewardedAds: () -> Unit, apiKey: String) {
     Column (
         modifier = modifier
     ) {
         TopBar(navController, stringResource(id = R.string.app_name), runAds)
         when(selectedIndex) {
-            0 -> FreeScreen(navController = navController, runAds = runAds)
+            0 -> FreeScreen(navController = navController, runAds = runAds, apiKey)
             1 -> {
                 PremiumScreen()
                 rewardedAds.invoke()
